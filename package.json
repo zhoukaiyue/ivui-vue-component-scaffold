@@ -1,0 +1,82 @@
+{
+  "name": "@ivui/vue-component-scaffold",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "基于 @ivui/vui3 抽离的 Vue 3 组件库开发脚手架，纯净空壳，便于二次开发",
+  "main": "dist/lib/index.js",
+  "module": "dist/es/index.js",
+  "types": "dist/es/index.d.ts",
+  "style": "dist/index.css",
+  "files": [
+    "dist",
+    "resolver.mjs",
+    "resolver.d.ts"
+  ],
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "dev:preview": "vite docs/preview",
+    "start": "concurrently -k -s first -n \"docs,preview\" -c \"blue,green\" \"npm run dev\" \"npm run dev:preview\"",
+    "build:docs": "node scripts/clean-docs-build.mjs docs && vitepress build docs",
+    "build:preview": "node scripts/clean-docs-build.mjs preview && vite build --config docs/preview/vite.config.js",
+    "build:all": "npm run build:docs && npm run build:preview",
+    "build:lib": "rollup -c && npm run build:declaration && node scripts/copy-dts.mjs && node scripts/generate-dist-package.mjs",
+    "build:declaration": "vue-tsc -p tsconfig.declaration.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/es/index.d.ts",
+      "import": "./dist/es/index.js",
+      "require": "./dist/lib/index.js",
+      "style": "./dist/index.css"
+    },
+    "./index.css": "./dist/index.css",
+    "./es/*": "./dist/es/*",
+    "./lib/*": "./dist/lib/*",
+    "./resolver": {
+      "types": "./resolver.d.ts",
+      "import": "./resolver.mjs",
+      "require": "./resolver.mjs"
+    },
+    "./es/tag": "./dist/es/tag/index.js",
+    "./es/tag/style.css": "./dist/es/tag/style.css"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "**/*.vue"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@rollup/plugin-commonjs": "25.0.8",
+    "@rollup/plugin-node-resolve": "15.3.1",
+    "@vant/touch-emulator": "1.4.0",
+    "@vitejs/plugin-vue": "6.0.1",
+    "@vue/compiler-sfc": "3.5.26",
+    "concurrently": "9.2.1",
+    "eslint": "9.39.1",
+    "eslint-config-prettier": "10.1.5",
+    "eslint-plugin-vue": "9.33.0",
+    "prettier": "3.6.2",
+    "qrcode": "1.5.4",
+    "rollup": "4.54.0",
+    "rollup-plugin-cleandir": "3.0.0",
+    "rollup-plugin-postcss": "4.0.2",
+    "rollup-plugin-vue": "6.0.0",
+    "typescript": "5.8.3",
+    "vite": "5.4.21",
+    "vitepress": "1.6.0",
+    "vue": "3.5.26",
+    "vue-eslint-parser": "9.4.3",
+    "vue-tsc": "2.2.0",
+    "rimraf": "6.0.1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "dist/es",
+    "rootDir": "packages"
+  },
+  "include": ["env.d.ts", "packages/**/*.js", "packages/**/*.vue"],
+  "exclude": ["node_modules", "dist"]
+}

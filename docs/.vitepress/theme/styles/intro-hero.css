@@ -1,0 +1,31 @@
+/* 介绍页顶部：Logo + 标题 + 副标题 卡片 */
+.intro-hero {
+  max-width: 360px;
+  margin: 0 auto 2rem;
+  padding: 2.5rem 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.intro-hero__logo {
+  display: block;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1rem;
+  object-fit: contain;
+}
+
+.intro-hero__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1, #1a1a1a);
+}
+
+.intro-hero__subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--vp-c-text-2, #666);
+}

@@ -1,0 +1,61 @@
+/* 桌面端：隐藏右侧大纲，并让内容尽量铺满 */
+@media (min-width: 1200px) {
+  .VPDoc .aside {
+    display: none !important;
+  }
+
+  /* 预览区域固定在右侧，不随文档滚动 */
+  .component-page-right .simulator-container {
+    position: fixed;
+    top: 88px;
+    /* 视情况微调，避开顶部导航 */
+    right: 48px;
+    width: 375px;
+    z-index: 100;
+  }
+
+  /* 只有当页面存在 component-page（即使用了 DemoContainer）时，才给正文预留出右侧 375 + 间距 的空间 */
+  .VPDoc.has-aside:has(.component-page) .content-container {
+    max-width: none !important;
+    margin-right: 440px;
+    /* 375 预览宽度 + 间距  */
+  }
+
+  /* 如果页面没有 component-page（没有右侧模拟器），内容区域占据更多空间 */
+  .VPDoc.has-aside:not(:has(.component-page)) .content-container {
+    max-width: none !important;
+    margin-right: 0;
+  }
+}
+
+.component-page-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.component-page-right {
+  width: 375px;
+  flex-shrink: 0;
+}
+
+/* 默认情况下，模拟器容器相对定位（给小屏用） */
+.simulator-container {
+  position: relative;
+  width: 100%;
+}
+
+/* 小屏隐藏预览区域，内容占据全宽 */
+@media (max-width: 1199px) {
+  .component-page-right {
+    display: none !important;
+  }
+
+  .component-page-left {
+    width: 100%;
+  }
+
+  /* 移除内容区域的右边距，让内容占据全宽 */
+  .VPDoc.has-aside .content-container {
+    margin-right: 0 !important;
+  }
+}
